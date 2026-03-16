@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marzban Premium Glass Dashboard</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --glass-bg: rgba(15, 17, 23, 0.4);
+      --glass-box: rgba(255, 255, 255, 0.05);
+      --glass-hover: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-highlight: rgba(255, 255, 255, 0.3);
+
+      --primary-gold: #d4af37;
+      --primary-gold-light: #fceeb5;
+
+      --text-muted: rgba(255, 255, 255, 0.8);
+      --text-white: #ffffff;
+    }
+
+    body{
+      background-color:#1a1a2e;
+      background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Bagan_Sunrise.jpg?width=1280');
+      background-repeat:no-repeat;
+      background-position:center center;
+      background-attachment:fixed;
+      background-size:cover;
+
+      color:var(--text-white);
+      font-family:'Inter', sans-serif;
+      margin:0;
+      padding:20px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    /* --- Mobile (Default) --- */
+    .dashboard-container{
+      background:var(--glass-bg);
+      backdrop-filter:blur(15px) saturate(150%);
+      -webkit-backdrop-filter:blur(15px) saturate(150%);
+      width:100%;
+      max-width:420px;
+      border-radius:30px;
+      padding:35px 25px;
+      box-sizing:border-box;
+      border:1px solid var(--glass-border);
+      border-top:2px solid var(--glass-highlight);
+      border-left:1px solid var(--glass-highlight);
+      box-shadow:0 25px 45px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .profile-section{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      margin-bottom:30px;
+    }
+
+    /* --- Premium Kiwi Hub Glass Logo --- */
+    .css-logo-box{
+      width:auto;
+      padding:12px 28px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(15px);
+      -webkit-backdrop-filter:blur(15px);
+      border-radius:20px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:20px;
+
+      border:1px solid var(--glass-border);
+      border-top:1px solid var(--glass-highlight);
+      box-shadow:0 8px 32px rgba(0,0,0,0.3), inset 0 2px 10px rgba(255,255,255,0.05);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .css-logo-text{
+      font-size:32px;
+      letter-spacing:-1px;
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    .kiwi-text{
+      font-weight:900;
+      color:var(--primary-gold-light);
+      text-shadow:0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .hub-text{
+      font-weight:400;
+      color:#fff;
+      text-shadow:0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .css-logo-swoosh{
+      position:absolute;
+      bottom:-15px;
+      left:-10%;
+      width:120%;
+      height:30px;
+      border-top:2px solid var(--primary-gold);
+      border-radius:50%;
+      z-index:2;
+      filter:drop-shadow(0 -3px 8px rgba(212,175,55,0.6));
+    }
+
+    .username{
+      font-size:26px;
+      font-weight:800;
+      margin:0 0 10px 0;
+      letter-spacing:0.5px;
+      text-shadow:0 2px 10px rgba(0,0,0,0.5);
+      text-align:center;
+    }
+
+    .status{
+      display:flex;
+      align-items:center;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(10px);
+      padding:6px 14px;
+      border-radius:20px;
+      border:1px solid var(--glass-border);
+    }
+    .status i{ margin-right:8px; }
+
+    .glass-box{
+      background:var(--glass-box);
+      backdrop-filter:blur(12px);
+      border:1px solid var(--glass-border);
+      border-top:1px solid var(--glass-highlight);
+      border-left:1px solid var(--glass-highlight);
+      box-shadow:inset 0 0 15px rgba(255,255,255,0.02), 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .stats-container{
+      display:flex;
+      gap:15px;
+      margin-bottom:25px;
+    }
+
+    .stat-box{
+      flex:1;
+      border-radius:18px;
+      padding:18px 10px;
+      text-align:center;
+    }
+
+    .stat-label{
+      color:var(--text-muted);
+      font-size:11px;
+      font-weight:600;
+      margin-bottom:8px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .stat-value{
+      color:var(--primary-gold-light);
+      font-size:20px;
+      font-weight:800;
+      text-shadow:0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .timer-section{
+      border-radius:18px;
+      padding:20px;
+      margin-bottom:30px;
+      text-align:center;
+    }
+
+    .expiry-date{
+      color:var(--text-muted);
+      font-size:12px;
+      font-weight:600;
+      margin-bottom:15px;
+    }
+    .expiry-date span{ color:var(--text-white); font-weight:700; }
+
+    .countdown-boxes{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .time-box{
+      background:rgba(0,0,0,0.3);
+      border-radius:14px;
+      flex:1;
+      padding:12px 0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      border:1px solid var(--glass-border);
+      border-top:1px solid rgba(255,255,255,0.2);
+    }
+
+    .time-box span{
+      color:var(--text-white);
+      font-size:22px;
+      font-weight:800;
+      margin-bottom:4px;
+    }
+
+    .time-box small{
+      color:var(--primary-gold);
+      font-size:9px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .section-title{
+      color:var(--text-muted);
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:15px;
+      letter-spacing:1px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .section-title::before,
+    .section-title::after{
+      content:'';
+      flex:1;
+      height:1px;
+      background:linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+    }
+
+    .key-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-bottom:30px;
+    }
+
+    .key-item{
+      border-radius:16px;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:var(--text-white);
+      transition:all 0.3s ease;
+    }
+    .key-item:hover{
+      background:var(--glass-hover);
+      transform:translateY(-2px);
+    }
+
+    .key-info{ display:flex; align-items:center; gap:14px; }
+    .key-info i.fa-paper-plane{ color:var(--primary-gold); font-size:16px; }
+    .key-name{ font-size:15px; font-weight:600; word-break:break-all; }
+
+    .btn-all-in-one{
+      background:rgba(212,175,55,0.2);
+      backdrop-filter:blur(15px);
+      color:#fff;
+      width:100%;
+      border:1px solid rgba(212,175,55,0.5);
+      border-top:1px solid rgba(255,255,255,0.5);
+      border-left:1px solid rgba(255,255,255,0.3);
+      border-radius:16px;
+      padding:18px;
+      font-size:15px;
+      font-weight:800;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      margin-bottom:15px;
+      text-decoration:none;
+      box-sizing:border-box;
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+      transition:transform 0.2s;
+    }
+    .btn-all-in-one:hover{ transform:translateY(-3px); }
+    .btn-all-in-one i{ color:var(--primary-gold-light); }
+
+    .support-link{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:8px;
+      color:var(--text-muted);
+      text-decoration:none;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    /* --- Copy Button --- */
+    .small-copy-btn{
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.2);
+      color:var(--primary-gold-light);
+      border-radius:10px;
+      padding:8px 12px;
+      font-size:10px;
+      font-weight:700;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      transition:all 0.3s ease;
+      font-family:'Inter', sans-serif;
+      text-transform:uppercase;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      white-space:nowrap;
+    }
+    .small-copy-btn:hover{
+      background:rgba(212,175,55,0.25);
+      border-color:rgba(212,175,55,0.5);
+      transform:scale(1.05);
+    }
+
+    /* --- Desktop View (Fix: right column wrapper prevents big gaps) --- */
+    @media (min-width: 850px){
+      .dashboard-container{
+        max-width:900px;
+        padding:45px 50px;
+        display:grid;
+        grid-template-columns:350px 1fr;
+        column-gap:50px;
+        align-items:start;
+      }
+
+      /* Left column fixed rows */
+      .profile-section{ grid-column:1; grid-row:1; margin-bottom:25px; }
+      .stats-container{ grid-column:1; grid-row:2; margin-bottom:25px; }
+      .timer-section{ grid-column:1; grid-row:3; margin-bottom:30px; }
+      .support-link{ grid-column:1; grid-row:4; align-self:end; padding-bottom:5px; margin-bottom:0; }
+
+      /* Right column wrapper */
+      .right-col{
+        grid-column:2;
+        grid-row:1 / span 4;
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .right-col .key-list{ gap:15px; margin-bottom:24px; }
+      .right-col .btn-all-in-one{ margin-bottom:0; }
+
+      .action-buttons{
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+        margin-top:5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard-container">
+
+    <!-- LEFT COLUMN -->
+    <div class="profile-section">
+      <div class="css-logo-box">
+        <div class="css-logo-text">
+          <span class="kiwi-text">Kiwi</span><span class="hub-text">Hub</span>
+        </div>
+        <div class="css-logo-swoosh"></div>
+      </div>
+
+      <h1 class="username">{{ user.username }}</h1>
+
+      <div class="status" id="account-status">
+        {% if user.status == 'active' %}
+          <i class="fa-solid fa-circle" style="color:#4ade80;"></i>
+          <span style="color:#4ade80;">ACTIVE</span>
+        {% elif user.status == 'on_hold' %}
+          <i class="fa-solid fa-circle" style="color:#fbbf24;"></i>
+          <span style="color:#fbbf24;">ON HOLD</span>
+        {% elif user.status == 'disabled' %}
+          <i class="fa-solid fa-circle" style="color:rgba(255,255,255,0.5);"></i>
+          <span style="color:rgba(255,255,255,0.5);">DISABLED</span>
+        {% elif user.status == 'expired' %}
+          <i class="fa-solid fa-circle" style="color:#ff4d4d;"></i>
+          <span style="color:#ff4d4d;">EXPIRED</span>
+        {% elif user.status == 'limited' %}
+          <i class="fa-solid fa-circle" style="color:#ff4d4d;"></i>
+          <span style="color:#ff4d4d;">DATA LIMITED</span>
+        {% else %}
+          <i class="fa-solid fa-circle" style="color:rgba(255,255,255,0.5);"></i>
+          <span style="color:rgba(255,255,255,0.5);">{{ user.status | upper }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-box glass-box">
+        <div class="stat-label">USED DATA</div>
+        <div class="stat-value">{{ user.used_traffic | bytesformat }}</div>
+      </div>
+      <div class="stat-box glass-box">
+        <div class="stat-label">DATA LIMIT</div>
+        <div class="stat-value">
+          {% if not user.data_limit %}
+            Unlimited
+          {% else %}
+            {{ user.data_limit | bytesformat }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-section glass-box">
+      <div class="expiry-date" id="expiry-text">
+        Expire On: <span id="expiry-date-value">Loading...</span>
+      </div>
+
+      <div class="countdown-boxes" id="countdown-boxes">
+        <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+        <div class="time-box"><span id="hours">00</span><small>HOURS</small></div>
+        <div class="time-box"><span id="mins">00</span><small>MINS</small></div>
+        <div class="time-box"><span id="secs">00</span><small>SECS</small></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN (WRAPPED: prevents big gaps on desktop) -->
+    <div class="right-col">
+
+      <div class="section-title">OUTLINE SERVERS</div>
+      <div class="key-list">
+        {% set ns = namespace(count=1) %}
+        {% for link in user.links %}
+          {% if link.startswith('ss://') %}
+            <div class="key-item glass-box">
+              <a href="{{ link }}" class="key-info" style="text-decoration:none;color:inherit;flex:1;">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span class="key-name">Singapore Server {{ ns.count }}</span>
+              </a>
+
+              <button onclick="copySingleKey(event, '{{ link }}', this)" class="small-copy-btn">
+                <i class="fa-solid fa-copy"></i> KEY COPY
+              </button>
+            </div>
+            {% set ns.count = ns.count + 1 %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="section-title">VMESS SERVERS</div>
+      <div class="key-list">
+        {% set ns = namespace(count=1) %}
+        {% for link in user.links %}
+          {% if link.startswith('vmess://') %}
+            <div class="key-item glass-box">
+              <a href="{{ link }}" class="key-info" style="text-decoration:none;color:inherit;flex:1;">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span class="key-name">Singapore Server {{ ns.count }}</span>
+              </a>
+
+              <button onclick="copySingleKey(event, '{{ link }}', this)" class="small-copy-btn">
+                <i class="fa-solid fa-copy"></i> KEY COPY
+              </button>
+            </div>
+            {% set ns.count = ns.count + 1 %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="action-buttons">
+        <a href="v2box://install-sub?url={{ user.subscription_url }}" class="btn-all-in-one">
+          <i class="fa-solid fa-box-open"></i> OPEN IN V2BOX
+        </a>
+
+        <a href="hiddify://install-config?url={{ user.subscription_url }}" class="btn-all-in-one">
+          <i class="fa-solid fa-bolt"></i> OPEN IN HIDDIFY
+        </a>
+
+        <a href="#" onclick="copySubLink(event, '{{ user.subscription_url }}', this)" class="btn-all-in-one">
+          <i class="fa-solid fa-copy"></i> Subscription (COPY KEY)
+        </a>
+      </div>
+
+    </div><!-- /right-col -->
+
+    <!-- footer link (kept in left column on desktop) -->
+    <a href="https://t.me/burmesepremium" class="support-link">
+      <i class="fa-brands fa-telegram"></i> CONTACT SUPPORT
+    </a>
+
+  </div>
+
+  <script>
+    const expireValue = "{{ user.expire }}";
+    const countdownEl = document.getElementById("countdown-boxes");
+    const expiryDateValueEl = document.getElementById("expiry-date-value");
+    const accountStatusEl = document.getElementById("account-status");
+    const currentStatus = "{{ user.status }}";
+
+    if (!expireValue || expireValue === "0" || expireValue === "None") {
+      expiryDateValueEl.innerText = "Never";
+      countdownEl.innerHTML = "<div class='time-box'><span>Unlimited</span><small>TIME</small></div>";
+    } else {
+      const expireTime = parseInt(expireValue) * 1000;
+      const dateObj = new Date(expireTime);
+      expiryDateValueEl.innerText =
+        dateObj.toLocaleDateString('en-GB') + " " +
+        dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+      const timerInterval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = expireTime - now;
+
+        if (distance < 0) {
+          clearInterval(timerInterval);
+          countdownEl.innerHTML = "<div class='time-box'><span style='color:#ff4d4d;'>EXPIRED</span><small style='color:#ff4d4d;'>ACCOUNT</small></div>";
+          if (currentStatus !== 'expired' && currentStatus !== 'disabled') {
+            accountStatusEl.innerHTML = "<i class='fa-solid fa-circle' style='color:#ff4d4d;'></i> <span style='color:#ff4d4d;'>ACCOUNT EXPIRED</span>";
+          }
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days.toString().padStart(2, '0');
+        document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+        document.getElementById("mins").innerText = minutes.toString().padStart(2, '0');
+        document.getElementById("secs").innerText = seconds.toString().padStart(2, '0');
+      }, 1000);
+    }
+
+    function copySingleKey(event, text, btn) {
+      event.preventDefault();
+      const originalText = btn.innerHTML;
+
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED';
+      btn.style.color = '#4ade80';
+      btn.style.borderColor = '#4ade80';
+      btn.style.background = 'rgba(74, 222, 128, 0.1)';
+
+      const fallbackCopy = (t) => {
+        const ta = document.createElement("textarea");
+        ta.value = t;
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        ta.setAttribute('readonly', '');
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.style.color = '';
+        btn.style.borderColor = '';
+        btn.style.background = '';
+      }, 2000);
+    }
+
+    function copySubLink(event, text, btn) {
+      event.preventDefault();
+
+      const showSuccess = () => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED SUCCESSFULLY!';
+        btn.style.color = '#4ade80';
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.color = '';
+        }, 2000);
+      };
+
+      const fallbackCopy = (t) => {
+        const ta = document.createElement("textarea");
+        ta.value = t;
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        ta.setAttribute('readonly', '');
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showSuccess(); } catch (err) { alert('Copy failed!'); }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showSuccess).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+  </script>
+</body>
+</html>
